@@ -196,6 +196,7 @@ const en = {
   err_budget_min: "Minimum budget is TSh 10,000",
   err_budget_range: "Must be greater than the minimum",
   dock_search: "Search",
+  dock_saved: "Saved",
   newsletter_title: "New pieces from local makers, every Friday.",
   newsletter_note: "Two minutes to read. Unsubscribe anytime.",
   email: "Email address",
