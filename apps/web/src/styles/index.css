@@ -145,7 +145,7 @@ html.refract .liquid {
   backdrop-filter: blur(18px) url(#samani-refract) saturate(170%) brightness(1.06);
 }
 html.refract .liquid-lens {
-  backdrop-filter: url(#samani-lens) blur(1.5px) saturate(190%) brightness(1.1);
+  backdrop-filter: blur(1.5px) url(#samani-lens) saturate(190%) brightness(1.1);
 }
 
 @media (prefers-reduced-transparency: reduce) {
