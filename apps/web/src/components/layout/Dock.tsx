@@ -100,14 +100,14 @@ export function Dock({ placement, onNotifications }: { placement: "top" | "botto
               onBlur: () => setHover(null),
             };
             return item.to ? (
-              <motion.div key={item.key} layout={!reduce} transition={lensSpring} className="h-full">
-                <Link to={item.to} aria-current={isActive ? "page" : undefined} className={cls} onClick={() => tick(6)} {...events}>
+              <motion.div key={item.key} layout={!reduce && !stacked} transition={lensSpring} className={wrap}>
+                <Link to={item.to} title={title} aria-current={isActive ? "page" : undefined} className={cls} onClick={() => tick(6)} {...events}>
                   {content}
                 </Link>
               </motion.div>
             ) : (
-              <motion.div key={item.key} layout={!reduce} transition={lensSpring} className="h-full">
-                <button type="button" className={cls} onClick={item.onSelect} {...events}>
+              <motion.div key={item.key} layout={!reduce && !stacked} transition={lensSpring} className={wrap}>
+                <button type="button" title={title} className={cls} onClick={item.onSelect} {...events}>
                   {content}
                 </button>
               </motion.div>
