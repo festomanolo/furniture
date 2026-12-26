@@ -140,6 +140,7 @@
     0 40px 80px -30px rgb(16 45 32 / 0.5);
 }
 
+/* blur() must come before url(): Chromium drops a blur that follows an SVG filter, leaving sharp text behind the glass. */
 html.refract .liquid {
   backdrop-filter: url(#samani-refract) blur(10px) saturate(170%) brightness(1.06);
 }
