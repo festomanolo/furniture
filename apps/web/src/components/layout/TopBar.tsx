@@ -41,7 +41,7 @@ export function TopBar() {
           </div>
 
           {/* Desktop: dock in the centre of the bar */}
-          <div className="pointer-events-auto absolute left-1/2 hidden -translate-x-1/2 lg:block">
+          <div className="pointer-events-auto hidden lg:block">
             <Dock placement="top" onNotifications={() => setNotiOpen(true)} />
           </div>
 
