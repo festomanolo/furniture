@@ -95,7 +95,8 @@ export function Dock({ placement, onNotifications }: { placement: "top" | "botto
             const title = expanded || stacked ? undefined : t(item.label);
             const events = {
               onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setHover(item.key),
-              onFocus: () => setHover(item.key),
+              // Keyboard focus only: focus restored after a click or a closed sheet must not strand the lens.
+              onFocus: (e: React.FocusEvent) => e.currentTarget.matches(":focus-visible") && setHover(item.key),
               onBlur: () => setHover(null),
             };
             return item.to ? (
