@@ -78,7 +78,7 @@ export function Dock({ placement, onNotifications }: { placement: "top" | "botto
                       animate={reduce ? { opacity: 1 } : { opacity: 1, width: "auto", filter: "blur(0px)" }}
                       exit={reduce ? { opacity: 0 } : { opacity: 0, width: 0, filter: "blur(4px)", transition: { duration: 0.16 } }}
                       transition={lensSpring}
-                      className={cn("relative overflow-hidden text-[13.5px] font-semibold whitespace-nowrap", isActive ? "text-forest" : "text-ink")}
+                      className="relative overflow-hidden text-[13.5px] font-semibold whitespace-nowrap text-forest"
                     >
                       <span className="pl-1.5">{t(item.label)}</span>
                     </motion.span>
