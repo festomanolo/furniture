@@ -30,7 +30,7 @@ export function TopBar() {
             <button onClick={() => setLocOpen(true)} className="ml-1 flex h-11 min-w-0 items-center gap-1.5 rounded-full px-2.5 text-left text-sm hover:bg-white/40">
               <MapPin className="size-4 shrink-0 text-forest" />
               <span className="min-w-0 truncate">
-                <span className="hidden text-muted sm:inline">{t("deliver_to")} </span>
+                <span className="hidden text-ink/70 sm:inline lg:hidden xl:inline">{t("deliver_to")} </span>
                 <span className="font-medium">{district}</span>
               </span>
               <ChevronDown className="size-3.5 shrink-0 text-muted" />
