@@ -128,6 +128,7 @@ Liquid glass UI (dock + footer):
 - `/help/:topic` pages back every footer link (privacy and terms are marked draft pending legal review).
 - Real refraction uses SVG displacement in `backdrop-filter` (`LiquidFilters.tsx`), enabled only on
   Chromium (`html.refract`); other engines get the frosted blur. Reduced transparency falls back to opaque.
+- In `backdrop-filter`, put `blur()` before `url(#...)`. Chromium drops a blur that follows an SVG filter.
 - Write only the standard `backdrop-filter` in CSS. Lightning CSS collapses a hand-written
   `-webkit-backdrop-filter` pair into the prefixed form alone, which Chrome 156 ignores.
 
