@@ -50,10 +50,13 @@ function Hero() {
   const img = brandImage("hero-forest-lounge");
 
   return (
-    <section ref={ref} className="relative isolate overflow-hidden">
-      <motion.div style={{ scale, y }} className="absolute inset-0 -z-10 origin-bottom">
-        <img src={img.src} srcSet={img.srcSet} sizes="100vw" alt="" fetchPriority="high" className="size-full object-cover object-[38%_50%]" />
-      </motion.div>
+    <section ref={ref} className="relative isolate z-10">
+      {/* Clip the photo only: the search pill below deliberately overhangs the section. */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <motion.div style={{ scale, y }} className="absolute inset-0 origin-bottom">
+          <img src={img.src} srcSet={img.srcSet} sizes="100vw" alt="" fetchPriority="high" className="size-full object-cover object-[38%_50%]" />
+        </motion.div>
+      </div>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(16_45_32/0.38)_0%,rgb(16_45_32/0.06)_32%,rgb(16_45_32/0.2)_58%,rgb(16_45_32/0.86)_100%)]" />
 
       <motion.div
