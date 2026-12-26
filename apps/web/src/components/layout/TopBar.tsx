@@ -49,9 +49,11 @@ export function TopBar() {
             to="/account"
             aria-label={t("nav_account")}
             aria-current={accountActive ? "page" : undefined}
-            className={cn("liquid pointer-events-auto ml-auto hidden size-[3.6rem] items-center justify-center rounded-full lg:flex", accountActive && "ring-2 ring-forest/70")}
+            title={t("nav_account")}
+            className="liquid pointer-events-auto hidden size-[3.6rem] items-center justify-center justify-self-end rounded-full transition-transform duration-150 active:scale-[0.92] lg:flex"
           >
-            <User className={cn("size-[21px]", accountActive ? "text-forest" : "text-ink/80")} />
+            {accountActive && <span className="liquid-lens absolute inset-1.5 rounded-full" />}
+            <User aria-hidden className={cn("relative size-[21px]", accountActive ? "text-forest" : "text-ink/80")} />
           </Link>
         </div>
       </header>
