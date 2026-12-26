@@ -100,7 +100,7 @@ export default function Explore({ mode }: { mode: "explore" | "category" | "sear
           </div>
         )}
 
-        <div className="sticky top-[calc(env(safe-area-inset-top)+4.6rem)] z-30 -mx-4 mb-5 flex items-center gap-2 bg-ivory/85 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 lg:top-[calc(env(safe-area-inset-top)+5.4rem)] lg:mx-0 lg:px-0">
+        <div className="sticky top-[calc(env(safe-area-inset-top)+4.6rem)] z-30 -mx-4 mb-5 flex flex-wrap items-center gap-2 bg-ivory/85 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 lg:top-[calc(env(safe-area-inset-top)+5.4rem)] lg:mx-0 lg:px-0">
           <Button variant="secondary" size="sm" onClick={() => setFiltersOpen(true)}>
             <SlidersHorizontal className="size-4" /> {t("filters")}
             {activeCount > 0 && <span className="tabular ml-0.5 flex size-5 items-center justify-center rounded-full bg-forest text-[11px] text-white">{activeCount}</span>}
