@@ -91,7 +91,7 @@ function Hero() {
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ delay: 0.45, duration: 0.7, ease: easeOutExpo }}
           onClick={() => nav("/search")}
-          className="glass glass-sheen mx-auto flex h-14 w-full max-w-2xl items-center gap-3 rounded-full px-5 text-left text-muted active:scale-[0.99]"
+          className="glass glass-sheen mx-auto flex h-14 w-full max-w-2xl bg-white/80 items-center gap-3 rounded-full px-5 text-left text-muted active:scale-[0.99]"
         >
           <Search className="size-5 text-forest" />
           <span className="truncate text-[15px]">{t("search_placeholder")}</span>
