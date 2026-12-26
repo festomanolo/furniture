@@ -314,7 +314,7 @@ function VerifiedShops() {
       <ul className="grid gap-2.5 md:grid-cols-2">
         {isLoading && Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-20 rounded-2xl" />)}
         {shops?.map((s) => (
-          <li key={s.id}>
+          <li key={s.id} className="min-w-0">
             <Link to={`/seller/${s.slug}`} className="flex items-center gap-3.5 rounded-2xl bg-paper p-3 pr-4 ring-1 ring-line transition-colors hover:ring-sage-deep">
               <Monogram name={s.name} className="size-12 shrink-0 ring-0" />
               <div className="min-w-0 flex-1">
