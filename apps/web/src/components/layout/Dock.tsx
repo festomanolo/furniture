@@ -84,10 +84,15 @@ export function Dock({ placement, onNotifications }: { placement: "top" | "botto
                     </motion.span>
                   )}
                 </AnimatePresence>
-                {!expanded && <span className="sr-only">{t(item.label)}</span>}
+                {!expanded && !stacked && <span className="sr-only">{t(item.label)}</span>}
               </>
             );
-            const cls = "relative flex h-full min-w-11 items-center justify-center rounded-full px-3 outline-offset-2 transition-transform duration-150 active:scale-[0.92]";
+            const cls = cn(
+              "relative flex h-full min-w-11 items-center justify-center rounded-full outline-offset-2 transition-transform duration-150 active:scale-[0.92]",
+              stacked ? "w-full flex-col gap-1" : "px-3",
+            );
+            const wrap = cn("h-full", stacked && "min-w-0 flex-1");
+            const title = expanded || stacked ? undefined : t(item.label);
             const events = {
               onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setHover(item.key),
               onFocus: () => setHover(item.key),
