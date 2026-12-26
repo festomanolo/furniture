@@ -119,8 +119,9 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Liquid glass UI (dock + footer):
 - `Dock.tsx`: frosted pill with a sliding liquid lens (shared layout animation) that rests on the
-  active route, follows the mouse on hover and expands the item's label; separate cart orb with an
-  animated count badge. Top centre on desktop, bottom on mobile.
+  active route and follows the mouse on hover; separate cart orb with an animated count badge.
+  Desktop (top centre): only the active item shows its label, and hover never resizes the bar.
+  Mobile (bottom): full-width, equal tabs with every label visible, so it fits from 320px up.
 - `Footer.tsx`: frosted panel over a room photo, newsletter (validated, `subscribeNewsletter` API),
   link columns with a hover lens, pointer-following sheen, language pill and a see-through wordmark
   whose background is aligned to the photo by `useCoverAlign`.
