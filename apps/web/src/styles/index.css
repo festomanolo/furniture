@@ -229,8 +229,16 @@ html.refract .liquid-lens {
 }
 
 @media (prefers-contrast: more) {
+  .liquid,
+  .liquid-lens,
+  html.refract .liquid,
+  html.refract .liquid-lens {
+    background: var(--color-paper);
+    backdrop-filter: none;
+  }
   .glass,
-  .glass-dark {
+  .glass-dark,
+  .liquid {
     border-color: var(--color-ink);
   }
 }
