@@ -21,8 +21,10 @@ const lensSpring = { type: "spring", bounce: 0.22, duration: 0.5 } as const;
 
 /**
  * Floating liquid-glass dock (bottom on mobile, top-centre on desktop).
- * The lens rests on the active route and follows the pointer on hover; the
- * item under the lens expands to show its label.
+ * The lens rests on the active route and follows the pointer on hover.
+ * Desktop: only the active item shows its label, so hovering never resizes the bar
+ * and targets stay put under the pointer. Mobile: equal-width tabs, every label visible,
+ * so the bar always fits the viewport whatever the language.
  */
 export function Dock({ placement, onNotifications }: { placement: "top" | "bottom"; onNotifications?: () => void }) {
   const { t } = useT();
