@@ -49,7 +49,7 @@ export function Dock({ placement, onNotifications }: { placement: "top" | "botto
   const cartActive = /^\/(cart|checkout)/.test(pathname);
 
   return (
-    <div className="flex items-center gap-2.5">
+    <div className={cn("flex items-center", stacked ? "w-full gap-2" : "gap-2.5")}>
       <LayoutGroup id={`dock-${placement}`}>
         <motion.nav
           layout={!reduce}
