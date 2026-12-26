@@ -52,11 +52,11 @@ export function Dock({ placement, onNotifications }: { placement: "top" | "botto
     <div className={cn("flex items-center", stacked ? "w-full gap-2" : "gap-2.5")}>
       <LayoutGroup id={`dock-${placement}`}>
         <motion.nav
-          layout={!reduce}
+          layout={!reduce && !stacked}
           transition={lensSpring}
           aria-label={placement === "bottom" ? "Tabs" : "Primary"}
           onPointerLeave={() => setHover(null)}
-          className="liquid flex h-[3.6rem] items-center gap-0.5 rounded-full p-1.5"
+          className={cn("liquid flex h-[3.6rem] items-center rounded-full", stacked ? "min-w-0 flex-1 p-1" : "gap-0.5 p-1.5")}
         >
           {items.map((item) => {
             const isActive = item.key === active;
