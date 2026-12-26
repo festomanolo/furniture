@@ -60,12 +60,16 @@ export function Dock({ placement, onNotifications }: { placement: "top" | "botto
         >
           {items.map((item) => {
             const isActive = item.key === active;
-            const expanded = item.key === lensOn;
+            const lensHere = item.key === lensOn;
+            const expanded = !stacked && isActive;
             const Icon = item.icon;
             const content = (
               <>
-                {expanded && <motion.span layoutId={`lens-${placement}`} transition={lensSpring} className="liquid-lens absolute inset-0 rounded-full" />}
-                <Icon className={cn("relative size-[21px] shrink-0 transition-colors", isActive ? "text-forest" : "text-ink/75")} strokeWidth={isActive ? 2.2 : 1.8} />
+                {lensHere && <motion.span layoutId={`lens-${placement}`} transition={lensSpring} className="liquid-lens absolute inset-0 rounded-full" />}
+                <Icon aria-hidden className={cn("relative shrink-0", stacked ? "size-5" : "size-[21px]", "transition-colors", isActive ? "text-forest" : "text-ink/75")} strokeWidth={isActive ? 2.2 : 1.8} />
+                {stacked && (
+                  <span className={cn("relative text-[10.5px] leading-none whitespace-nowrap max-[359px]:text-[9px]", isActive ? "font-semibold text-forest" : "font-medium text-ink/80")}>{t(item.label)}</span>
+                )}
                 <AnimatePresence initial={false}>
                   {expanded && (
                     <motion.span
