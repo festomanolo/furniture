@@ -31,6 +31,7 @@ export function Dock({ placement, onNotifications }: { placement: "top" | "botto
   const { pathname } = useLocation();
   const nav = useNavigate();
   const reduce = useReducedMotion();
+  const stacked = placement === "bottom";
   const count = useCartCount();
   const [hover, setHover] = useState<string | null>(null);
 
@@ -38,7 +39,7 @@ export function Dock({ placement, onNotifications }: { placement: "top" | "botto
     { key: "home", label: "nav_home", icon: Home, to: "/", match: (p) => p === "/" },
     { key: "search", label: "dock_search", icon: Search, to: "/explore", match: (p) => /^\/(explore|category|search|product|seller\/)/.test(p) },
     { key: "studio", label: "nav_studio", icon: PenTool, to: "/custom-studio", match: (p) => /^\/(custom-studio|quotations)/.test(p) },
-    { key: "saved", label: "saved_title", icon: Heart, to: "/saved", match: (p) => p.startsWith("/saved") },
+    { key: "saved", label: "dock_saved", icon: Heart, to: "/saved", match: (p) => p.startsWith("/saved") },
     placement === "bottom"
       ? { key: "account", label: "nav_account", icon: User, to: "/account", match: (p) => /^\/(account|orders|messages|help)/.test(p) }
       : { key: "alerts", label: "notifications", icon: Bell, onSelect: onNotifications },
