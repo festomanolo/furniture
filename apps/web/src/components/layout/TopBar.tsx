@@ -21,10 +21,10 @@ export function TopBar() {
   return (
     <>
       <header className="pt-safe pointer-events-none fixed inset-x-0 top-0 z-50">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-3 pt-2.5 sm:px-6 lg:px-8 lg:pt-4">
-          {/* Brand + delivery location */}
-          <div className="liquid pointer-events-auto flex h-14 min-w-0 items-center gap-1 rounded-full pr-1.5 pl-4 max-lg:flex-1 lg:h-[3.6rem]">
-            <Link to="/" aria-label="SAMANI" className="shrink-0 rounded-full">
+        <div className="mx-auto grid max-w-7xl items-center gap-3 px-3 pt-2.5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-8 lg:pt-4">
+          {/* Brand + delivery location. Equal side columns keep the dock centred and stop the pills colliding. */}
+          <div className="liquid pointer-events-auto flex h-14 min-w-0 items-center gap-1 rounded-full pr-1.5 pl-3.5 lg:h-[3.6rem] lg:max-w-full lg:justify-self-start">
+            <Link to="/" aria-label="SAMANI" className="flex h-11 shrink-0 items-center rounded-full">
               <Logo />
             </Link>
             <button onClick={() => setLocOpen(true)} className="ml-1 flex h-10 min-w-0 items-center gap-1.5 rounded-full px-2.5 text-left text-sm hover:bg-white/40">
