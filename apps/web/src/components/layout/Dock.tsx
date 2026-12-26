@@ -124,9 +124,10 @@ export function Dock({ placement, onNotifications }: { placement: "top" | "botto
         }}
         aria-label={`${t("nav_cart")}${count ? ` (${count})` : ""}`}
         aria-current={cartActive ? "page" : undefined}
-        className={cn("liquid relative flex size-[3.6rem] shrink-0 items-center justify-center rounded-full transition-transform duration-150 active:scale-[0.92]", cartActive && "ring-2 ring-forest/70")}
+        className="liquid relative flex size-[3.6rem] shrink-0 items-center justify-center rounded-full transition-transform duration-150 active:scale-[0.92]"
       >
-        <ShoppingBag className={cn("size-[22px]", cartActive ? "text-forest" : "text-ink/80")} strokeWidth={cartActive ? 2.2 : 1.8} />
+        {cartActive && <span className="liquid-lens absolute inset-1.5 rounded-full" />}
+        <ShoppingBag aria-hidden className={cn("relative size-[22px]", cartActive ? "text-forest" : "text-ink/80")} strokeWidth={cartActive ? 2.2 : 1.8} />
         <AnimatePresence>
           {count > 0 && (
             <motion.span
