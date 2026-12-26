@@ -421,6 +421,7 @@ const sw: Dict = {
   err_budget_min: "Bajeti ya chini ni TSh 10,000",
   err_budget_range: "Lazima iwe kubwa kuliko ya chini",
   dock_search: "Tafuta",
+  dock_saved: "Vipendwa",
   newsletter_title: "Samani mpya kutoka kwa mafundi, kila Ijumaa.",
   newsletter_note: "Dakika mbili kusoma. Jiondoe wakati wowote.",
   email: "Barua pepe",
